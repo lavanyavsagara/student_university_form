@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Admission Application</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #263445;
+}
+.header {
+    background: linear-gradient(135deg, #102c54, #2471a3);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+.header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+.header p {
+    margin-bottom: 0;
+}
+.container {
+    max-width: 1050px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+.form-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 15px;
+}
+.form-top h2 {
+    color: #17436d;
+}
+.form-top p {
+    color: #666;
+}
+.section {
+    margin-top: 30px;
+}
+.section h3 {
+    background: #eaf2f8;
+    color: #154360;
+    padding: 12px;
+    border-left: 5px solid #2471a3;
+    border-radius: 4px;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.full {
+    grid-column: 1 / -1;
+}
+label {
+    font-weight: bold;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+input, select, textarea {
+    padding: 11px;
+    border: 1px solid #ccd1d1;
+    border-radius: 5px;
+    font-size: 14px;
+    width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2471a3;
+}
+.radio-group {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+.radio-group label {
+    font-weight: normal;
+}
+.radio-group input {
+    width: auto;
+}
+.buttons {
+    text-align: center;
+    margin-top: 35px;
+}
+button {
+    padding: 13px 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 5px;
+}
+.submit {
+    background: #154360;
+    color: white;
+}
+.reset {
+    background: #e5e7e9;
+    color: #333;
+}
+button:hover {
+    opacity: 0.85;
+}
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+    font-size: 13px;
+}
+@media(max-width: 650px) {
+    .container {
+        margin: 10px;
+        padding: 18px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .header h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>UNIVERSITY ADMISSION PORTAL</h1>
+    <p>Online Student Application Form | Academic Year 2026-27</p>
+</div>
+<div class="container">
+<div class="form-top">
+    <div>
+        <h2>Student Admission Application</h2>
+        <p>Please fill in all required details carefully.</p>
+    </div>
+    <div>
+        <strong>Application Type:</strong> New Admission
+    </div>
+</div>
+<form>
+<!-- PERSONAL INFORMATION -->
+<div class="section">
+<h3>01. Personal Information</h3>
+<div class="form-grid">
+<div class="form-group">
+<label>First Name *</label>
+<input type="text" required placeholder="Enter first name">
+</div>
+<div class="form-group">
+<label>Last Name *</label>
+<input type="text" required placeholder="Enter last name">
+</div>
+<div class="form-group">
+<label>Date of Birth *</label>
+<input type="date" required>
+</div>
+<div class="form-group">
+<label>Gender *</label>
+<select required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+</div>
+<div class="form-group">
+<label>Blood Group</label>
+<select>
+<option value="">Select Blood Group</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+</div>
+<div class="form-group">
+<label>Nationality *</label>
+<input type="text" required placeholder="Enter nationality">
+</div>
+<div class="form-group">
+<label>Religion (Optional)</label>
+<input type="text" placeholder="Enter religion">
+</div>
+<div class="form-group">
+<label>Category</label>
+<select>
+<option value="">Select Category</option>
+<option>General</option>
+<option>SC</option>
+<option>ST</option>
+<option>OBC</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+</div>
+<!-- CONTACT DETAILS -->
+<div class="section">
+<h3>02. Contact Information</h3>
+<div class="form-grid">
+<div class="form-group">
+<label>Email Address *</label>
+<input type="email" required placeholder="example@gmail.com">
+</div>
+<div class="form-group">
+<label>Mobile Number *</label>
+<input type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+</div>
+<div class="form-group">
+<label>Alternate Mobile Number</label>
+<input type="tel" pattern="[0-9]{10}" placeholder="Alternate number">
+</div>
+<div class="form-group">
+<label>State *</label>
+<input type="text" required placeholder="Enter state">
+</div>
+<div class="form-group full">
+<label>Permanent Address *</label>
+<textarea rows="3" required placeholder="House number, street, village/city, district and PIN code"></textarea>
+</div>
+</div>
+</div>
+<!-- PARENT DETAILS -->
+<div class="section">
+<h3>03. Parent / Guardian Information</h3>
+<div class="form-grid">
+<div class="form-group">
+<label>Father's Name *</label>
+<input type="text" required placeholder="Enter father's name">
+</div>
+<div class="form-group">
+<label>Mother's Name *</label>
+<input type="text" required placeholder="Enter mother's name">
+</div>
+<div class="form-group">
+<label>Guardian's Name (If applicable)</label>
+<input type="text" placeholder="Enter guardian's name">
+</div>
+<div class="form-group">
+<label>Parent / Guardian Contact Number *</label>
+<input type="tel" required pattern="[0-9]{10}" placeholder="Enter mobile number">
+</div>
+<div class="form-group">
+<label>Parent's Occupation</label>
+<input type="text" placeholder="Enter occupation">
+</div>
+<div class="form-group">
+<label>Annual Family Income</label>
+<select>
+<option value="">Select Income Range</option>
+<option>Below ₹1 Lakh</option>
+<option>₹1 Lakh - ₹3 Lakhs</option>
+<option>₹3 Lakhs - ₹5 Lakhs</option>
+<option>Above ₹5 Lakhs</option>
+</select>
+</div>
+</div>
+</div>
+<!-- ACADEMIC DETAILS -->
+<div class="section">
+<h3>04. Academic Qualification</h3>
+<div class="form-grid">
+<div class="form-group">
+<label>Previous Qualification *</label>
+<select required>
+<option value="">Select Qualification</option>
+<option>SSLC / 10th</option>
+<option>PUC / 12th</option>
+<option>Diploma</option>
+<option>Other</option>
+</select>
+</div>
+<div class="form-group">
+<label>Board / University</label>
+<input type="text" placeholder="Enter board or university">
+</div>
+<div class="form-group">
+<label>School / College Name *</label>
+<input type="text" required placeholder="Enter institution name">
+</div>
+<div class="form-group">
+<label>Year of Passing *</label>
+<input type="number" min="1950" max="2026" required>
+</div>
+<div class="form-group">
+<label>Registration / Roll Number</label>
+<input type="text" placeholder="Enter registration number">
+</div>
+<div class="form-group">
+<label>Percentage / CGPA *</label>
+<input type="text" required placeholder="Enter percentage or CGPA">
+</div>
+</div>
+</div>
+<!-- COURSE DETAILS -->
+<div class="section">
+<h3>05. University & Course Preferences</h3>
+<div class="form-grid">
+<div class="form-group">
+<label>University Name *</label>
+<select required>
+<option value="">Select University</option>
+<option>VTU</option>
+<option>Bangalore University</option>
+<option>University of Mysore</option>
+<option>Other</option>
+</select>
+</div>
+<div class="form-group">
+<label>Preferred Course *</label>
+<select required>
+<option value="">Select Course</option>
+<option>B.E / B.Tech</option>
+<option>BCA</option>
+<option>B.Sc</option>
+<option>B.Com</option>
+<option>BBA</option>
+<option>BA</option>
+<option>MCA</option>
+<option>MBA</option>
+</select>
+</div>
+<div class="form-group">
+<label>Preferred Branch / Specialization</label>
+<select>
+<option value="">Select Branch</option>
+<option>Computer Science Engineering</option>
+<option>Information Science</option>
+<option>Electronics and Communication</option>
+<option>Mechanical Engineering</option>
+<option>Civil Engineering</option>
+<option>Artificial Intelligence and Data Science</option>
+<option>General</option>
+</select>
+</div>
+<div class="form-group">
+<label>Admission Type</label>
+<select>
+<option value="">Select Admission Type</option>
+<option>Merit Based</option>
+<option>Entrance Examination</option>
+<option>Management Quota</option>
+</select>
+</div>
+<div class="form-group">
+<label>Preferred Academic Year</label>
+<input type="text" value="2026-27" readonly>
+</div>
+<div class="form-group">
+<label>Second Course Preference</label>
+<input type="text" placeholder="Enter alternative course">
+</div>
+</div>
+</div>
+<!-- ENTRANCE EXAM -->
+<div class="section">
+<h3>06. Entrance Examination Details</h3>
+<div class="form-grid">
+<div class="form-group">
+<label>Entrance Examination</label>
+<select>
+<option value="">Select Examination</option>
+<option>KCET</option>
+<option>JEE</option>
+<option>COMEDK</option>
+<option>NEET</option>
+<option>None</option>
+<option>Other</option>
+</select>
+</div>
+<div class="form-group">
+<label>Entrance Exam Registration Number</label>
+<input type="text" placeholder="Enter registration number">
+</div>
+<div class="form-group">
+<label>Entrance Exam Rank</label>
+<input type="number" placeholder="Enter rank">
+</div>
+<div class="form-group">
+<label>Entrance Exam Score</label>
+<input type="text" placeholder="Enter score">
+</div>
+</div>
+</div>
+<!-- DOCUMENT UPLOAD -->
+<div class="section">
+<h3>07. Document Upload</h3>
+<div class="form-grid">
+<div class="form-group">
+<label>Student Passport Size Photo *</label>
+<input type="file" accept="image/*" required>
+</div>
+<div class="form-group">
+<label>SSLC / 10th Marks Card *</label>
+<input type="file" accept=".pdf,image/*" required>
+</div>
+<div class="form-group">
+<label>PUC / 12th Marks Card</label>
+<input type="file" accept=".pdf,image/*">
+</div>
+<div class="form-group">
+<label>Transfer Certificate</label>
+<input type="file" accept=".pdf,image/*">
+</div>
+<div class="form-group">
+<label>Study Certificate</label>
+<input type="file" accept=".pdf,image/*">
+</div>
+<div class="form-group">
+<label>Caste / Income Certificate (If applicable)</label>
+<input type="file" accept=".pdf,image/*">
+</div>
+<div class="form-group">
+<label>Entrance Exam Scorecard (If applicable)</label>
+<input type="file" accept=".pdf,image/*">
+</div>
+</div>
+</div>
+<!-- DECLARATION -->
+<div class="section">
+<h3>08. Declaration</h3>
+<p>
+I hereby declare that all the information provided in this
+application form is true and correct to the best of my knowledge.
+I agree to follow the rules and regulations of the university.
+</p>
+<div class="form-grid">
+<div class="form-group">
+<label>Place *</label>
+<input type="text" required placeholder="Enter place">
+</div>
+<div class="form-group">
+<label>Date *</label>
+<input type="date" required>
+</div>
+<div class="form-group">
+<label>Student Signature / Name *</label>
+<input type="text" required placeholder="Enter full name as signature">
+</div>
+<div class="form-group">
+<label>Parent / Guardian Name</label>
+<input type="text" placeholder="Enter parent name">
+</div>
+</div>
+<br>
+<label>
+<input type="checkbox" required style="width:auto;">
+ I confirm that the above information is correct.
+</label>
+</div>
+<!-- BUTTONS -->
+<div class="buttons">
+<button type="submit" class="submit">
+Submit Application
+</button>
+<button type="reset" class="reset">
+Clear Form
+</button>
+</div>
+</form>
+<div class="footer">
+<p>© 2026 University Admission Portal | All Rights Reserved</p>
+<p>For admission assistance, contact the University Admission Office.</p>
+</div>
+</div>
+</body>
+</html>
